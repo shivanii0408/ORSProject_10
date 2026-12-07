@@ -16,8 +16,7 @@ public class TimeTableServiceImpl extends BaseServiceImpl<TimeTableDTO, TimeTabl
 
 	@Override
 	public long add(TimeTableDTO dto, UserContext userContext) {
-		// TODO Auto-generated method stub
-		return 0;
+		 return super.add(dto, userContext);
 	}
 
 	@Override
