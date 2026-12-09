@@ -1,104 +1,91 @@
+<div align="center">
 
-<div style="width: 500px; margin: auto;">
+    <h2>Add Student</h2>
 
-  <h2 style="text-align: center;">Add Student</h2>
+    <h3 style="color: green;">{{form.message}}</h3>
 
-  <p style="text-align: center; color: green;">
-    {{form.Message}}
-  </p>
+    <form>
+        <table>
 
-  <form (ngSubmit)="save()">
+            <tr>
+                <th>Enroll No</th>
+                <td>
+                    <input type="text" name="enrolNo"
+                    [(ngModel)]="form.data.enrolNo"
+                    placeholder="Enter enroll number">
+                </td>
+            </tr>
 
-    <table align="center" cellpadding="8">
+            <tr>
+                <th>First Name</th>
+                <td>
+                    <input type="text" name="firstName"
+                    [(ngModel)]="form.data.firstName"
+                    placeholder="Enter first name">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>College ID</label></td>
-        <td>
-          <input type="text"
-                 name="collegeId"
-                 [(ngModel)]="form.data.collegeId"
-                 placeholder="Enter College ID">
-        </td>
-      </tr>
+            <tr>
+                <th>Last Name</th>
+                <td>
+                    <input type="text" name="lastName"
+                    [(ngModel)]="form.data.lastName"
+                    placeholder="Enter last name">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>College Name</label></td>
-        <td>
-          <input type="text"
-                 name="collegeName"
-                 [(ngModel)]="form.data.collegeName"
-                 placeholder="Enter College Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Date of Birth</th>
+                <td>
+                    <input type="date" name="dob"
+                    [(ngModel)]="form.data.dob">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Date of Birth</label></td>
-        <td>
-          <input type="date"
-                 name="dob"
-                 [(ngModel)]="form.data.dob">
-        </td>
-      </tr>
+            <tr>
+                <th>Phone No</th>
+                <td>
+                    <input type="text" name="phoneNo"
+                    [(ngModel)]="form.data.phoneNo"
+                    placeholder="Enter phone number">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Email</label></td>
-        <td>
-          <input type="email"
-                 name="email"
-                 [(ngModel)]="form.data.email"
-                 placeholder="Enter Email">
-        </td>
-      </tr>
+            <tr>
+                <th>Email</th>
+                <td>
+                    <input type="email" name="email"
+                    [(ngModel)]="form.data.email"
+                    placeholder="Enter email">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Enrollment No</label></td>
-        <td>
-          <input type="text"
-                 name="enrolNo"
-                 [(ngModel)]="form.data.enrolNo"
-                 placeholder="Enter Enrollment No">
-        </td>
-      </tr>
+            <tr>
+                <th>College Id</th>
+                <td>
+                    <input type="number" name="collegeId"
+                    [(ngModel)]="form.data.collegeId"
+                    placeholder="Enter college id">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>First Name</label></td>
-        <td>
-          <input type="text"
-                 name="firstName"
-                 [(ngModel)]="form.data.firstName"
-                 placeholder="Enter First Name">
-        </td>
-      </tr>
+            <!-- <tr>
+                <th>College Name</th>
+                <td>
+                    <input type="text" name="collegeName"
+                    [(ngModel)]="form.data.collegeName"
+                    placeholder="Enter college name">
+                </td>
+            </tr> -->
 
-      <tr>
-        <td><label>Last Name</label></td>
-        <td>
-          <input type="text"
-                 name="lastName"
-                 [(ngModel)]="form.data.lastName"
-                 placeholder="Enter Last Name">
-        </td>
-      </tr>
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Phone No</label></td>
-        <td>
-          <input type="text"
-                 name="phoneNo"
-                 [(ngModel)]="form.data.phoneNo"
-                 placeholder="Enter Phone Number">
-        </td>
-      </tr>
-
-      <tr>
-        <td colspan="2" align="center">
-          <button type="submit">Save</button>
-          <button type="reset">Reset</button>
-        </td>
-      </tr>
-
-    </table>
-
-  </form>
+        </table>
+    </form>
 
 </div>

@@ -1,83 +1,65 @@
+<div align="center">
 
-<div style="width: 450px; margin: auto;">
-  <h2 style="text-align: center;">Add College</h2>
+    <h2>Add College</h2>
 
-  <p style="text-align: center; color: green;">
-    {{form.Message}}
-  </p>
+    <h3 style="color: green;">{{form.message}}</h3>
 
-  <form (ngSubmit)="save()">
+    <form>
+        <table>
 
-    <table align="center" cellpadding="8">
+            <tr>
+                <th>College Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter college name">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>College Name</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="name"
-                 [(ngModel)]="form.data.name"
-                 placeholder="Enter College Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Address</th>
+                <td>
+                    <input type="text" name="address"
+                    [(ngModel)]="form.data.address"
+                    placeholder="Enter address">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Address</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="address"
-                 [(ngModel)]="form.data.address"
-                 placeholder="Enter Address">
-        </td>
-      </tr>
+            <tr>
+                <th>State</th>
+                <td>
+                    <input type="text" name="state"
+                    [(ngModel)]="form.data.state"
+                    placeholder="Enter state">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>City</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="city"
-                 [(ngModel)]="form.data.city"
-                 placeholder="Enter City">
-        </td>
-      </tr>
+            <tr>
+                <th>City</th>
+                <td>
+                    <input type="text" name="city"
+                    [(ngModel)]="form.data.city"
+                    placeholder="Enter city">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Phone No</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="phoneNo"
-                 [(ngModel)]="form.data.phoneNo"
-                 placeholder="Enter Phone Number">
-        </td>
-      </tr>
+            <tr>
+                <th>Phone No</th>
+                <td>
+                    <input type="text" name="phoneNo"
+                    [(ngModel)]="form.data.phoneNo"
+                    placeholder="Enter phone number">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>State</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="state"
-                 [(ngModel)]="form.data.state"
-                 placeholder="Enter State">
-        </td>
-      </tr>
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
 
-      <tr>
-        <td colspan="2" align="center">
-          <button type="submit">Save</button>
-          <button type="reset">Reset</button>
-        </td>
-      </tr>
+        </table>
+    </form>
 
-    </table>
-
-  </form>
 </div>

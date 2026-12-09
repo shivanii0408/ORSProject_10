@@ -7,8 +7,6 @@ import com.rays.dao.RoleDAOInt;
 import com.rays.dto.RoleDTO;
 
 @Service
-public class RoleServiceImpl extends BaseServiceImpl<RoleDTO, RoleDAOInt> implements RoleServiceInt {
-
-	
-
+public class RoleServiceImpl extends BaseServiceImpl<RoleDTO, RoleDAOInt>
+        implements RoleServiceInt {
 }

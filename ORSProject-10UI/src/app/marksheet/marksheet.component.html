@@ -1,85 +1,74 @@
+<div align="center">
 
-<div style="width: 500px; margin: auto;">
+    <h2>Add Marksheet</h2>
 
-  <h2 style="text-align: center;">Add Marksheet</h2>
+    <h3 style="color: green;">{{form.message}}</h3>
 
-  <p style="text-align: center; color: green;">
-    {{form.Message}}
-  </p>
+    <form>
+        <table>
 
-  <form (ngSubmit)="save()">
+            <tr>
+                <th>Roll No</th>
+                <td>
+                    <input type="text" name="rollNo"
+                    [(ngModel)]="form.data.rollNo"
+                    placeholder="Enter roll number">
+                </td>
+            </tr>
 
-    <table align="center" cellpadding="8">
+            <tr>
+                <th>Student Id</th>
+                <td>
+                    <input type="number" name="studentId"
+                    [(ngModel)]="form.data.studentId"
+                    placeholder="Enter student id">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Student ID</label></td>
-        <td>
-<input type="number"
-       name="studentId"
-       [(ngModel)]="form.data.studentId"
-       placeholder="Enter Student ID">
-        </td>
-      </tr>
+            <!-- <tr>
+                <th>Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter student name">
+                </td>
+            </tr> -->
 
-      <tr>
-        <td><label>Name</label></td>
-        <td>
-          <input type="text"
-                 name="name"
-                 [(ngModel)]="form.data.name"
-                 placeholder="Enter Student Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Physics</th>
+                <td>
+                    <input type="number" name="physics"
+                    [(ngModel)]="form.data.physics"
+                    placeholder="Enter physics marks">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Roll No</label></td>
-        <td>
-          <input type="text"
-                 name="rollNo"
-                 [(ngModel)]="form.data.rollNo"
-                 placeholder="Enter Roll No">
-        </td>
-      </tr>
+            <tr>
+                <th>Chemistry</th>
+                <td>
+                    <input type="number" name="chemistry"
+                    [(ngModel)]="form.data.chemistry"
+                    placeholder="Enter chemistry marks">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Chemistry</label></td>
-        <td>
-          <input type="number"
-                 name="chemistry"
-                 [(ngModel)]="form.data.chemistry"
-                 placeholder="Enter Chemistry Marks">
-        </td>
-      </tr>
+            <tr>
+                <th>Maths</th>
+                <td>
+                    <input type="number" name="maths"
+                    [(ngModel)]="form.data.maths"
+                    placeholder="Enter maths marks">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Maths</label></td>
-        <td>
-          <input type="number"
-                 name="maths"
-                 [(ngModel)]="form.data.maths"
-                 placeholder="Enter Maths Marks">
-        </td>
-      </tr>
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Physics</label></td>
-        <td>
-          <input type="number"
-                 name="physics"
-                 [(ngModel)]="form.data.physics"
-                 placeholder="Enter Physics Marks">
-        </td>
-      </tr>
-
-      <tr>
-        <td colspan="2" align="center">
-          <button type="submit">Save</button>
-          <button type="reset">Reset</button>
-        </td>
-      </tr>
-
-    </table>
-
-  </form>
+        </table>
+    </form>
 
 </div>

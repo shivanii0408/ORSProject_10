@@ -1,55 +1,47 @@
-<div style="width: 450px; margin: auto;">
+<div align="center">
 
-  <h2 style="text-align: center;">Add Course</h2>
+    <h2>Add Course</h2>
 
-  <p style="text-align: center; color: green;">
-    {{form.Message}}
-  </p>
+    <h3 style="color: green;">{{form.message}}</h3>
 
-  <form (ngSubmit)="save()">
+    <form>
+        <table>
 
-    <table align="center" cellpadding="8">
+            <tr>
+                <th>Course Name</th>
+                <td>
+                    <input type="text" name="name"
+                    [(ngModel)]="form.data.name"
+                    placeholder="Enter course name">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Course Name</label></td>
-        <td>
-          <input type="text"
-                 name="name"
-                 [(ngModel)]="form.data.name"
-                 placeholder="Enter Course Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Duration</th>
+                <td>
+                    <input type="text" name="duration"
+                    [(ngModel)]="form.data.duration"
+                    placeholder="Enter duration">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Description</label></td>
-        <td>
-          <textarea name="description"
+            <tr>
+                <th>Description</th>
+                <td>
+                    <input type="text" name="description"
                     [(ngModel)]="form.data.description"
-                    placeholder="Enter Description"
-                    rows="3">
-          </textarea>
-        </td>
-      </tr>
+                    placeholder="Enter description">
+                </td>
+            </tr>
 
-      <tr>
-        <td><label>Duration</label></td>
-        <td>
-          <input type="text"
-                 name="duration"
-                 [(ngModel)]="form.data.duration"
-                 placeholder="Enter Duration">
-        </td>
-      </tr>
+            <tr>
+                <th></th>
+                <td>
+                    <input type="submit" (click)="save()">
+                </td>
+            </tr>
 
-      <tr>
-        <td colspan="2" align="center">
-          <button type="submit">Save</button>
-          <button type="reset">Reset</button>
-        </td>
-      </tr>
-
-    </table>
-
-  </form>
+        </table>
+    </form>
 
 </div>

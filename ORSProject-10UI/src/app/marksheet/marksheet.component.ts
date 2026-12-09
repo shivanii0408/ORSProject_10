@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { HttpserviceService } from '../httpservice.service';
 
@@ -9,33 +8,22 @@ import { HttpserviceService } from '../httpservice.service';
 })
 export class MarksheetComponent {
 
-  form: any = {
-    data: {},
-    Message: ''
-  };
+constructor(private httpService: HttpserviceService) { }
+  
+    form: any = {
+      data: {},
+      message: '',
+    };
 
-  constructor(private httpService: HttpserviceService) {
+
+    save() {
+    this.httpService.post('http://localhost:8080/Marksheet/save', this.form.data, (res: any) => {
+
+      console.log(res);
+      this.form.message = "MarkSheet added successfully";
+
+    });
   }
+  
 
-  save() {
-
-    console.log(this.form.data);
-
-    this.httpService.post(
-      'http://localhost:8080/Marksheet/save',
-      this.form.data,
-      (res: any) => {
-
-        console.log(res);
-
-        if (res.success == true) {
-          this.form.Message = "Marksheet added successfully..!!";
-          this.form.data = {};
-        } else {
-          this.form.Message = "Marksheet not added";
-        }
-
-      }
-    );
-  }
 }

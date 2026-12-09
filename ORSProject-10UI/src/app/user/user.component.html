@@ -1,164 +1,141 @@
 
-<div style="width: 450px; margin: auto;">
+<div align="center">
 
-  <h2 style="text-align: center;">Add User</h2>
+    <h2>Add User</h2>
 
-  <p style="text-align: center; color: green;">
-    {{form.Message}}
-  </p>
+    <h3 style="color: green;">{{form.message}}</h3>
 
-  <form (ngSubmit)="save()">
+    <form>
+        <table>
 
-    <table align="center" cellpadding="8">
+            <tr>
+                <th>First Name</th>
+                <td>
+                    <input type="text" name="firstName"
+                    [(ngModel)]="form.data.firstName"
+                    placeholder="Enter first name">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>First Name</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="firstName"
-                 [(ngModel)]="form.data.firstName"
-                 placeholder="Enter First Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Last Name</th>
+                <td>
+                    <input type="text" name="lastName"
+                    [(ngModel)]="form.data.lastName"
+                    placeholder="Enter last name">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Last Name</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="lastName"
-                 [(ngModel)]="form.data.lastName"
-                 placeholder="Enter Last Name">
-        </td>
-      </tr>
+            <tr>
+                <th>Login Id</th>
+                <td>
+                    <input type="text" name="loginId"
+                    [(ngModel)]="form.data.loginId"
+                    placeholder="Enter login id">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Login ID</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="loginId"
-                 [(ngModel)]="form.data.loginId"
-                 placeholder="Enter Login ID">
-        </td>
-      </tr>
+            <tr>
+                <th>Password</th>
+                <td>
+                    <input type="password" name="password"
+                    [(ngModel)]="form.data.password"
+                    placeholder="Enter password">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Password</label>
-        </td>
-        <td>
-          <input type="password"
-                 name="password"
-                 [(ngModel)]="form.data.password"
-                 placeholder="Enter Password">
-        </td>
-      </tr>
+            <!-- <tr>
+                <th>Role Id</th>
+                <td>
+                    <input type="number" name="roleId"
+                    [(ngModel)]="form.data.roleId"
+                    placeholder="Enter role id">
+                </td>
+            </tr> -->
 
-      <tr>
-        <td>
-          <label>DOB</label>
-        </td>
-        <td>
-          <input type="date"
-                 name="dob"
-                 [(ngModel)]="form.data.dob">
-        </td>
-      </tr>
+            <!-- <tr>
+                <th>Role Name</th>
+                <td>
+                    <input type="text" name="roleName"
+                    [(ngModel)]="form.data.roleName"
+                    placeholder="Enter role name">
+                </td>
+            </tr> -->
 
-      <tr>
-        <td>
-          <label>Address</label>
-        </td>
-        <td>
-          <textarea name="address"
-                    [(ngModel)]="form.data.address"
-                    placeholder="Enter Address"
-                    rows="3">
-          </textarea>
-        </td>
-      </tr>
+            <tr>
+                <th>Date of Birth</th>
+                <td>
+                    <input type="date" name="dob"
+                    [(ngModel)]="form.data.dob">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Role ID</label>
-        </td>
-        <td>
-          <input type="number"
-                 name="roleId"
-                 [(ngModel)]="form.data.roleId"
-                 (blur)="getRoleName()"
-                 placeholder="Enter Role ID">
-        </td>
-      </tr>
+            <tr>
+                <th>Gender</th>
+                <td>
+                    <select name="gender" [(ngModel)]="form.data.gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Role Name</label>
-        </td>
-        <td>
-          <input type="text"
-                 name="roleName"
-                 [(ngModel)]="form.data.roleName"
-                 placeholder="Role Name"
-                 readonly>
-        </td>
-      </tr>
 
-      <tr>
-        <td>
-          <label>Status</label>
-        </td>
-        <td>
-          <select name="status"
-                  [(ngModel)]="form.data.status">
-            <option value="">Select Status</option>
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
-        </td>
-      </tr>
+       <tr>
+            <th align="left">Role<span style="color: red">*</span></th>
+            <td>
+                <select name="roleId" [(ngModel)]="form.data.roleId" style="width: 170px;">
+                    <option value="undefined">------------Select------------</option>
+                    <option *ngFor="let obj of form.preload.roleList" [value]="obj.key">{{obj.value}}</option>
+                </select>
+            </td>
+            <td style="position: fixed; color: red;">{{form.inputerror.roleId}}</td>
+        </tr>
 
-      <tr>
-        <td>
-          <label>Gender</label>
-        </td>
-        <td>
-          <select name="gender"
-                  [(ngModel)]="form.data.gender">
-            <option value="">Select Gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-        </td>
-      </tr>
+        
+            <tr>
+            
+                <th>Phone</th>
+                <td>
+                    <input type="text" name="phone"
+                    [(ngModel)]="form.data.phone"
+                    placeholder="Enter phone number">
+                </td>
+            </tr>
 
-      <tr>
-        <td>
-          <label>Alternate Number</label>
-        </td>
-        <td>
-          <input type="tel"
-                 name="alternateNumber"
-                 [(ngModel)]="form.data.alternateNumber"
-                 placeholder="Enter Alternate Number">
-        </td>
-      </tr>
+            <tr>
+                <th>Alternate Mobile</th>
+                <td>
+                    <input type="text" name="alternateMobile"
+                    [(ngModel)]="form.data.alternateMobile"
+                    placeholder="Enter alternate mobile">
+                </td>
+            </tr>
 
-      <tr>
-        <td colspan="2" align="center">
-          <button type="submit">Save</button>
-          <button type="reset">Reset</button>
-        </td>
-      </tr>
+            <tr>
+                <th>Status</th>
+                <td>
+                    <select name="status" [(ngModel)]="form.data.status">
+                        <option value="">Select Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Deactive">Deactive</option>
+                        <option value="Locked">Locked</option>
+                    </select>
+                </td>
+            </tr>
 
-    </table>
+            <tr>
+                <th></th>
+                
+                     <td><input type="submit" (click)="submit()"></td>
+               
+            </tr>
 
-  </form>
+
+
+        </table>
+    </form>
 
 </div>

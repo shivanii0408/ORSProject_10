@@ -7,56 +7,99 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.RoleDTO;
 import com.rays.dto.UserDTO;
 
 @Repository
 public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
 
-	@Override
-	public Class<UserDTO> getDTOClass() {
-		return UserDTO.class;
-	}
+    @Autowired
+    private RoleDAOInt roleDao;
 
-	@Override
-	protected List<Predicate> getWhereClause(UserDTO dto, CriteriaBuilder builder, Root<UserDTO> qRoot) {
+    @Override
+    public Class<UserDTO> getDTOClass() {
+        return UserDTO.class;
+    }
 
-		List<Predicate> whereCondition = new ArrayList<Predicate>();
+    @Override
+    protected void populate(UserDTO dto, UserContext userContext) {
 
-		if (!isZeroNumber(dto.getId())) {
-			whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
-		}
+        if (!isZeroNumber(dto.getRoleId())) {
 
-		if (!isEmptyString(dto.getFirstName())) {
-			whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
-		}
+            RoleDTO rdto = roleDao.findByPK(dto.getRoleId(), userContext);
 
-		if (!isEmptyString(dto.getLastName())) {
-			whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
-		}
+            if (rdto != null) {
+                dto.setRoleName(rdto.getName());
+            }
+        }
+    }
 
-		if (!isEmptyString(dto.getLoginId())) {
-			whereCondition.add(builder.like(qRoot.get("loginId"), dto.getLoginId() + "%"));
-		}
+    @Override
+    public UserDTO findByPK(long pk, UserContext userContext) {
 
-		if (!isZeroNumber(dto.getRoleId())) {
-			whereCondition.add(builder.equal(qRoot.get("roleId"), dto.getRoleId()));
-		}
+        UserDTO dto = entityManager.find(UserDTO.class, pk);
 
-		if (!isEmptyString(dto.getGender())) {
-			whereCondition.add(builder.equal(qRoot.get("gender"), dto.getGender()));
-		}
+        if (dto != null) {
+            populate(dto, userContext);
+        }
 
-		if (!isEmptyString(dto.getPhone())) {
-			whereCondition.add(builder.equal(qRoot.get("phone"), dto.getPhone()));
-		}
+        return dto;
+    }
 
-		if (!isEmptyString(dto.getStatus())) {
-			whereCondition.add(builder.equal(qRoot.get("status"), dto.getStatus()));
-		}
+    @Override
+    protected List<Predicate> getWhereClause(UserDTO dto, CriteriaBuilder builder, Root<UserDTO> qRoot) {
 
-		return whereCondition;
-	}
+        List<Predicate> whereCondition = new ArrayList<Predicate>();
+
+        if (!isZeroNumber(dto.getId())) {
+            whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
+        }
+
+        if (!isEmptyString(dto.getFirstName())) {
+            whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
+        }
+
+        if (!isEmptyString(dto.getLastName())) {
+            whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
+        }
+
+        if (!isEmptyString(dto.getLoginId())) {
+            whereCondition.add(builder.like(qRoot.get("loginId"), dto.getLoginId() + "%"));
+        }
+
+        if (!isZeroNumber(dto.getRoleId())) {
+            whereCondition.add(builder.equal(qRoot.get("roleId"), dto.getRoleId()));
+        }
+
+        if (!isEmptyString(dto.getRoleName())) {
+            whereCondition.add(builder.like(qRoot.get("roleName"), dto.getRoleName() + "%"));
+        }
+
+        if (dto.getDob() != null) {
+            whereCondition.add(builder.equal(qRoot.get("dob"), dto.getDob()));
+        }
+
+        if (!isEmptyString(dto.getGender())) {
+            whereCondition.add(builder.equal(qRoot.get("gender"), dto.getGender()));
+        }
+
+        if (!isEmptyString(dto.getPhone())) {
+            whereCondition.add(builder.like(qRoot.get("phone"), dto.getPhone() + "%"));
+        }
+
+        if (!isEmptyString(dto.getAlternateMobile())) {
+            whereCondition.add(builder.like(qRoot.get("alternateMobile"), dto.getAlternateMobile() + "%"));
+        }
+
+        if (!isEmptyString(dto.getStatus())) {
+            whereCondition.add(builder.equal(qRoot.get("status"), dto.getStatus()));
+        }
+
+        return whereCondition;
+    }
 }

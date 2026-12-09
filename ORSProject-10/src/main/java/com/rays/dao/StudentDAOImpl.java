@@ -1,4 +1,3 @@
-
 package com.rays.dao;
 
 import java.util.ArrayList;
@@ -8,60 +7,88 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.rays.common.BaseDAOImpl;
+import com.rays.common.UserContext;
+import com.rays.dto.CollegeDTO;
 import com.rays.dto.StudentDTO;
 
 @Repository
 public class StudentDAOImpl extends BaseDAOImpl<StudentDTO> implements StudentDAOInt {
 
-    @Override
-    public Class<StudentDTO> getDTOClass() {
-        return StudentDTO.class;
-    }
+	@Autowired
+	private CollegeDAOInt collegeDao;
 
-    @Override
-    protected List<Predicate> getWhereClause(StudentDTO dto, CriteriaBuilder builder, Root<StudentDTO> qRoot) {
+	@Override
+	protected void populate(StudentDTO dto, UserContext userContext) {
 
-        List<Predicate> whereCondition = new ArrayList<Predicate>();
+		if (!isZeroNumber(dto.getCollegeId())) {
 
-        if (!isZeroNumber(dto.getId())) {
-            whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
-        }
+			CollegeDTO rdto = collegeDao.findByPK(dto.getCollegeId(), userContext);
 
-        if (!isEmptyString(dto.getEnrolNo())) {
-            whereCondition.add(builder.like(qRoot.get("enrolNo"), dto.getEnrolNo() + "%"));
-        }
+			if (rdto != null) {
+				dto.setCollegeName(rdto.getName());
+			}
+		}
+	}
 
-        if (!isEmptyString(dto.getFirstName())) {
-            whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
-        }
+	@Override
+	public StudentDTO findByPK(long pk, UserContext userContext) {
 
-        if (!isEmptyString(dto.getLastName())) {
-            whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
-        }
+		StudentDTO dto = entityManager.find(StudentDTO.class, pk);
 
-        if (dto.getDob() != null) {
-            whereCondition.add(builder.equal(qRoot.get("dob"), dto.getDob()));
-        }
+		if (dto != null) {
+			populate(dto, userContext);
+		}
 
-        if (!isEmptyString(dto.getPhoneNo())) {
-            whereCondition.add(builder.equal(qRoot.get("phoneNo"), dto.getPhoneNo()));
-        }
+		return dto;
+	}
 
-        if (!isEmptyString(dto.getEmail())) {
-            whereCondition.add(builder.like(qRoot.get("email"), dto.getEmail() + "%"));
-        }
+	@Override
+	public Class<StudentDTO> getDTOClass() {
+		return StudentDTO.class;
+	}
 
-        if (!isZeroNumber(dto.getCollegeId())) {
-            whereCondition.add(builder.equal(qRoot.get("collegeId"), dto.getCollegeId()));
-        }
+	@Override
+	protected List<Predicate> getWhereClause(StudentDTO dto, CriteriaBuilder builder, Root<StudentDTO> qRoot) {
 
-        if (!isEmptyString(dto.getCollegeName())) {
-            whereCondition.add(builder.like(qRoot.get("collegeName"), dto.getCollegeName() + "%"));
-        }
+		List<Predicate> whereCondition = new ArrayList<Predicate>();
 
-        return whereCondition;
-    }
+		if (!isZeroNumber(dto.getId())) {
+			whereCondition.add(builder.equal(qRoot.get("id"), dto.getId()));
+		}
+
+		if (!isEmptyString(dto.getEnrolNo())) {
+			whereCondition.add(builder.like(qRoot.get("enrolNo"), dto.getEnrolNo() + "%"));
+		}
+
+		if (!isEmptyString(dto.getFirstName())) {
+			whereCondition.add(builder.like(qRoot.get("firstName"), dto.getFirstName() + "%"));
+		}
+
+		if (!isEmptyString(dto.getLastName())) {
+			whereCondition.add(builder.like(qRoot.get("lastName"), dto.getLastName() + "%"));
+		}
+
+		if (!isEmptyString(dto.getPhoneNo())) {
+			whereCondition.add(builder.like(qRoot.get("phoneNo"), dto.getPhoneNo() + "%"));
+		}
+
+		if (!isEmptyString(dto.getEmail())) {
+			whereCondition.add(builder.like(qRoot.get("email"), dto.getEmail() + "%"));
+		}
+
+		if (!isZeroNumber(dto.getCollegeId())) {
+			whereCondition.add(builder.equal(qRoot.get("collegeId"), dto.getCollegeId()));
+		}
+
+		if (!isEmptyString(dto.getCollegeName())) {
+			whereCondition.add(builder.like(qRoot.get("collegeName"), dto.getCollegeName() + "%"));
+		}
+
+		return whereCondition;
+	}
+
 }
