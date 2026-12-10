@@ -1,22 +1,30 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
 import { HttpserviceService } from './httpservice.service';
+import { EndpointServiceService } from './endpoint-service.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServiceLocatorService {
 
-  endpoints: any = {
-    USER: 'http://localhost:8080/User'
-  };
+  httpService: any = null;
+  router: any = null;
+  endpoints: any = null;
 
-  constructor(
-    public httpservice: HttpserviceService,
-    public router: Router
-  ) { }
+  constructor(private hs: HttpserviceService, private r: Router, private ep: EndpointServiceService) {
+    this.httpService = hs;
+    this.router = r;
+    this.endpoints = ep;
+  }
+
+  getPathVariable(route: ActivatedRoute, callback: any) {
+    route.params.subscribe(params => {
+      callback(params)
+    });
+  }
 
   forward(page: any) {
-    this.router.navigate([page]);
+    this.router.navigateByUrl(page);
   }
 }
