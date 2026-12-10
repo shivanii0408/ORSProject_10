@@ -39,6 +39,10 @@ public abstract class BaseDAOImpl<T extends BaseDTO> implements BaseDAOInt<T> {
 
 		entityManager.persist(dto);
 
+		entityManager.flush();
+
+		System.out.println("USER INSERTED ID: " + dto.getId());
+
 		return dto.getId();
 	}
 

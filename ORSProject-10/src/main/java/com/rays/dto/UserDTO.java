@@ -177,34 +177,28 @@ public class UserDTO extends BaseDTO {
 
 	@Override
 	public String getValue() {
-		// TODO Auto-generated method stub
-		return null;
+	    return getName();
 	}
 
 	@Override
 	public String getUniqueKey() {
-		// TODO Auto-generated method stub
-		return null;
+	    return "loginId";
 	}
 
 	@Override
 	public String getUniqueValue() {
-		// TODO Auto-generated method stub
-		return null;
+	    return loginId;
 	}
 
 	@Override
 	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+	    return "Login Id";
 	}
 
 	@Override
 	public String getTableName() {
-		// TODO Auto-generated method stub
-		return null;
+	    return "User";
 	}
-
 //	@Override
 //	public String getUniqueKey() {
 //		return "loginId";
