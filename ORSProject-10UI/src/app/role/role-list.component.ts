@@ -3,11 +3,9 @@ import { ActivatedRoute } from '@angular/router';
 import { BaseListCtl } from '../base-list.component';
 import { ServiceLocatorService } from '../service-locator.service';
 
-
 @Component({
   selector: 'app-rolelist',
-  templateUrl: './rolelist.component.html',
-  styleUrls: ['./rolelist.component.css']
+  templateUrl: './role-list.component.html'
 })
 export class RolelistComponent extends BaseListCtl {
 

@@ -21,13 +21,13 @@ import { UserComponent } from './user/user.component';
 // List Components
 import { UserListComponent } from './user/user-list.component';
 import { RolelistComponent } from './role/role-list.component';
-import { CollegeListComponent } from './college/college-list.component';
-import { CourseListComponent } from './course/course-list.component';
-import { FacultyListComponent } from './faculty/faculty-list.component';
-import { MarksheetListComponent } from './marksheet/marksheet-list.component';
-import { StudentListComponent } from './student/student-list.component';
-import { SubjectListComponent } from './subject/subject-list.component';
-import { TimetableListComponent } from './timetable/timetable-list.component';
+import { CollegelistComponent } from './college/college-list.component';
+import { CourselistComponent } from './course/course-list.component';
+import { FacultylistComponent } from './faculty/faculty-list.component';
+import { MarksheetlistComponent } from './marksheet/marksheet-list.component';
+import { StudentlistComponent } from './student/student-list.component';
+import { SubjectlistComponent } from './subject/subject-list.component';
+import { TimetablelistComponent } from './timetable/timetable-list.component';
 
 // Navbar and Footer
 import { NavbarComponent } from './navbar/navbar.component';
@@ -35,6 +35,7 @@ import { FooterComponent } from './footer/footer.component';
 
 @NgModule({
   declarations: [
+
     AppComponent,
 
     // Form Components
@@ -50,18 +51,19 @@ import { FooterComponent } from './footer/footer.component';
 
     // List Components
     UserListComponent,
-    RoleListComponent,
-    CollegeListComponent,
-    CourseListComponent,
-    FacultyListComponent,
-    MarksheetListComponent,
-    StudentListComponent,
-    SubjectListComponent,
-    TimetableListComponent,
+    RolelistComponent,
+    CollegelistComponent,
+    CourselistComponent,
+    FacultylistComponent,
+    MarksheetlistComponent,
+    StudentlistComponent,
+    SubjectlistComponent,
+    TimetablelistComponent,
 
     // Navbar and Footer
     NavbarComponent,
     FooterComponent
+
   ],
 
   imports: [
@@ -74,5 +76,6 @@ import { FooterComponent } from './footer/footer.component';
   providers: [],
 
   bootstrap: [AppComponent]
+
 })
 export class AppModule { }

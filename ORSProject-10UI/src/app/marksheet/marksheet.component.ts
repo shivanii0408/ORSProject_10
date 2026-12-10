@@ -3,8 +3,7 @@ import { HttpserviceService } from '../httpservice.service';
 
 @Component({
   selector: 'app-marksheet',
-  templateUrl: './marksheet.component.html',
-  styleUrls: ['./marksheet.component.css']
+  templateUrl: './marksheet.component.html'
 })
 export class MarksheetComponent {
 

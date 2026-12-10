@@ -1,11 +1,12 @@
+
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { BaseListCtl } from '../base-list.component';
 import { ServiceLocatorService } from '../service-locator.service';
-import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-userlist',
-  templateUrl: './userlist.component.html'
+  templateUrl: './user-list.component.html'
 })
 export class UserListComponent extends BaseListCtl {
 

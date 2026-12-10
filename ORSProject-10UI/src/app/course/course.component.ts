@@ -3,8 +3,7 @@ import { HttpserviceService } from '../httpservice.service';
 
 @Component({
   selector: 'app-course',
-  templateUrl: './course.component.html',
-  styleUrls: ['./course.component.css']
+  templateUrl: './course.component.html'
 })
 export class CourseComponent {
 

@@ -3,8 +3,7 @@ import { HttpserviceService } from '../httpservice.service';
 
 @Component({
   selector: 'app-timetable',
-  templateUrl: './timetable.component.html',
-  styleUrls: ['./timetable.component.css']
+  templateUrl: './timetable.component.html'
 })
 export class TimetableComponent {
 

@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpserviceService } from '../httpservice.service';
@@ -13,9 +14,13 @@ export class NavbarComponent {
 
   form: any = {
     data: {}
-  }
+  };
 
-  constructor(private httpService: HttpserviceService, private router: Router, private servicelocator: ServiceLocatorService) {
+  constructor(
+    private httpService: HttpserviceService,
+    private router: Router,
+    private servicelocator: ServiceLocatorService
+  ) {
 
   }
 
@@ -30,16 +35,17 @@ export class NavbarComponent {
   //   }
   // }
 
-//   logout() {
-//     var _self = this;
-//     this.httpService.get(this.endpoint + 'logout', function (res: any) {
-//       localStorage.clear();
-//       _self.router.navigateByUrl('login')
-//     });
-//   }
+  // logout() {
+  //   var _self = this;
+  //   this.httpService.get(this.endpoint + 'logout', function (res: any) {
+  //     localStorage.clear();
+  //     _self.router.navigateByUrl('login')
+  //   });
+  // }
 
-//   forward() {
-//     this.form.data.userId = localStorage.getItem("userId");
-//     this.servicelocator.forward("/myprofile/" + this.form.data.userId);
-//   }
-// }
+  // forward() {
+  //   this.form.data.userId = localStorage.getItem("userId");
+  //   this.servicelocator.forward("/myprofile/" + this.form.data.userId);
+  // }
+
+}
