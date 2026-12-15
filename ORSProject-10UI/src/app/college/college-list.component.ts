@@ -6,8 +6,7 @@ import { ServiceLocatorService } from '../service-locator.service';
 
 @Component({
   selector: 'app-collegelist',
-  templateUrl: './college-list.component.html',
-  styleUrls: ['./college-list.component.css']
+  templateUrl: './college-list.component.html'
 })
 export class CollegelistComponent extends BaseListCtl {
 

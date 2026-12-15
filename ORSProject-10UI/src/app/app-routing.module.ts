@@ -3,6 +3,8 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 // Form Components
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { LoginComponent } from './login/login.component';
 import { RoleComponent } from './role/role.component';
 import { UserComponent } from './user/user.component';
 import { CollegeComponent } from './college/college.component';
@@ -27,6 +29,9 @@ import { TimetablelistComponent } from './timetable/timetable-list.component';
 const routes: Routes = [
 
   // Form Routes
+    { path: '', component: DashboardComponent },
+  { path: 'welcome', component: DashboardComponent },
+   { path: 'login', component: LoginComponent },
   { path: 'role', component: RoleComponent },
   { path: 'user', component: UserComponent },
   { path: 'college', component: CollegeComponent },

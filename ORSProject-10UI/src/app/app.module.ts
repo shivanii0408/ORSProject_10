@@ -32,6 +32,9 @@ import { TimetablelistComponent } from './timetable/timetable-list.component';
 // Navbar and Footer
 import { NavbarComponent } from './navbar/navbar.component';
 import { FooterComponent } from './footer/footer.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { LoginComponent } from './login/login.component';
+import { SignupComponent } from './signup/signup.component';
 
 @NgModule({
   declarations: [
@@ -62,7 +65,10 @@ import { FooterComponent } from './footer/footer.component';
 
     // Navbar and Footer
     NavbarComponent,
-    FooterComponent
+    FooterComponent,
+    DashboardComponent,
+    LoginComponent,
+    SignupComponent
 
   ],
 
