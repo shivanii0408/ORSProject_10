@@ -11,5 +11,9 @@ public interface UserServiceInt extends BaseServiceInt<UserDTO>{
 
 	    public void update(UserDTO dto, UserContext userContext);
 
+	    public UserDTO findByLoginId(String loginId, Long id);
 
+		public UserDTO authenticate(String loginId, String password);
+		
+		
 }

@@ -40,6 +40,21 @@ public class UserDAOImpl extends BaseDAOImpl<UserDTO> implements UserDAOInt {
     }
 
     @Override
+    public UserDTO findByLoginId(String loginId, Long id) {
+
+        UserDTO dto = new UserDTO();
+        dto.setLoginId(loginId);
+
+        List<UserDTO> list = search(dto, 0, 0, null);
+
+        if (list != null && !list.isEmpty()) {
+            return list.get(0);
+        }
+
+        return null;
+    }
+    
+    @Override
     public UserDTO findByPK(long pk, UserContext userContext) {
 
         UserDTO dto = entityManager.find(UserDTO.class, pk);
